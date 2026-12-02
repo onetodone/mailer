@@ -3,12 +3,13 @@ import type { AddressInfo } from 'node:net'
 
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest'
 
-import { MailerError } from '../../src/errors'
+import type { MailerError } from '../../src/errors'
 import { createMailer } from '../../src/mailer'
 import * as postmark from '../../src/postmark'
 import { postmarkTransport, type PostmarkTransportOptions } from '../../src/postmark'
 import type { OutgoingMessage } from '../../src/transports/types'
 import { catchError, catchRejection } from '../support/catch-error'
+import { mailerError } from '../support/mailer'
 
 type Fetch = NonNullable<PostmarkTransportOptions['fetch']>
 
@@ -49,17 +50,15 @@ function sentBody(fetchFn: ReturnType<typeof fakeFetch>): Record<string, unknown
 }
 
 async function transportError(promise: Promise<unknown>): Promise<MailerError> {
-  const error = await catchRejection(promise)
-  expect(error).toBeInstanceOf(MailerError)
+  const error = mailerError(await catchRejection(promise))
   expect(error).toMatchObject({ code: 'TRANSPORT_FAILED' })
-  return error as MailerError
+  return error
 }
 
 function configError(fn: () => unknown): MailerError {
-  const error = catchError(fn)
-  expect(error).toBeInstanceOf(MailerError)
+  const error = mailerError(catchError(fn))
   expect(error).toMatchObject({ code: 'INVALID_CONFIG' })
-  return error as MailerError
+  return error
 }
 
 describe('postmark entry', () => {

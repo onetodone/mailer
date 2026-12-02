@@ -17,8 +17,8 @@ export function createUnchecked(config: unknown): ReturnType<typeof createMailer
 }
 
 export function mailerError(error: Error): MailerError {
-  expect(error).toBeInstanceOf(MailerError)
-  return error as MailerError
+  if (!(error instanceof MailerError)) throw error
+  return error
 }
 
 export function configError(fn: () => unknown): MailerError {
