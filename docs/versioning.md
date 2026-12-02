@@ -4,8 +4,9 @@
 
 The package follows [semantic versioning](https://semver.org):
 
-- From 1.0.0 on, breaking changes come only in major releases, new features in minor releases, and fixes in patch releases.
-- While the version is 0.x, a breaking change bumps the minor version and everything else is a patch, so npm's default `^0.3.0` range stays within 0.3.x.
+- Breaking changes come only in major releases.
+- New features come in minor releases.
+- Fixes come in patch releases.
 
 Every release is listed in the [changelog](https://github.com/onetodone/mailer/blob/main/CHANGELOG.md) and in the [GitHub releases](https://github.com/onetodone/mailer/releases). A breaking change comes with a migration note that shows the code to change.
 

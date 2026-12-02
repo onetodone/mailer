@@ -36,7 +36,7 @@ Every change that package users can notice needs a changeset: the public API, ru
 - Then short bullets with the new or changed options, functions, types and error codes, by their public names.
 - A breaking change gets a "Migration" bullet with the exact code change.
 
-While the version is 0.x, a breaking change is a minor bump and everything else is a patch. Internal refactors, tests, CI and tooling need no changeset.
+A breaking change is a major bump, a new feature is a minor bump, and a fix is a patch. Internal refactors, tests, CI and tooling need no changeset.
 
 ## Commits and pull requests
 
