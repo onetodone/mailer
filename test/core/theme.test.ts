@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest'
 
 import type { Branding } from '../../src/core/theme'
 import { brandingSchema, resolveBranding, resolveTheme, themeSchema } from '../../src/core/theme-schema'
-import { MailerError } from '../../src/errors'
+import type { MailerError } from '../../src/errors'
 import { catchError } from '../support/catch-error'
+import { mailerError } from '../support/mailer'
 
 const branding: Branding = {
   companyName: 'My App',
@@ -12,10 +13,9 @@ const branding: Branding = {
 }
 
 function configError(fn: () => unknown): MailerError {
-  const error = catchError(fn)
-  expect(error).toBeInstanceOf(MailerError)
+  const error = mailerError(catchError(fn))
   expect(error).toMatchObject({ code: 'INVALID_CONFIG' })
-  return error as MailerError
+  return error
 }
 
 describe('resolveTheme', () => {

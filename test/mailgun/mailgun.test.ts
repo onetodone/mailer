@@ -3,12 +3,13 @@ import type { AddressInfo } from 'node:net'
 
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest'
 
-import { MailerError } from '../../src/errors'
+import type { MailerError } from '../../src/errors'
 import * as mailgun from '../../src/mailgun'
 import { mailgunTransport, type MailgunTransportOptions } from '../../src/mailgun'
 import { createMailer } from '../../src/mailer'
 import type { OutgoingMessage } from '../../src/transports/types'
 import { catchError, catchRejection } from '../support/catch-error'
+import { mailerError } from '../support/mailer'
 
 type Fetch = NonNullable<MailgunTransportOptions['fetch']>
 
@@ -60,17 +61,15 @@ function textFields(form: FormData): [string, string][] {
 }
 
 async function transportError(promise: Promise<unknown>): Promise<MailerError> {
-  const error = await catchRejection(promise)
-  expect(error).toBeInstanceOf(MailerError)
+  const error = mailerError(await catchRejection(promise))
   expect(error).toMatchObject({ code: 'TRANSPORT_FAILED' })
-  return error as MailerError
+  return error
 }
 
 function configError(fn: () => unknown): MailerError {
-  const error = catchError(fn)
-  expect(error).toBeInstanceOf(MailerError)
+  const error = mailerError(catchError(fn))
   expect(error).toMatchObject({ code: 'INVALID_CONFIG' })
-  return error as MailerError
+  return error
 }
 
 describe('mailgun entry', () => {

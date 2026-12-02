@@ -6,6 +6,7 @@ import * as smtp from '../../src/smtp'
 import { smtpTransport, type NodemailerTransporter, type SmtpTransportOptions } from '../../src/smtp'
 import type { OutgoingMessage } from '../../src/transports/types'
 import { catchError, catchRejection } from '../support/catch-error'
+import { mailerError } from '../support/mailer'
 import { startSmtpServer, type TestSmtpServer } from '../support/smtp-server'
 
 const message: OutgoingMessage = {
@@ -50,17 +51,15 @@ async function startServer(options?: Parameters<typeof startSmtpServer>[0]): Pro
 }
 
 async function transportError(promise: Promise<unknown>): Promise<MailerError> {
-  const error = await catchRejection(promise)
-  expect(error).toBeInstanceOf(MailerError)
+  const error = mailerError(await catchRejection(promise))
   expect(error).toMatchObject({ code: 'TRANSPORT_FAILED' })
-  return error as MailerError
+  return error
 }
 
 function configError(fn: () => unknown): MailerError {
-  const error = catchError(fn)
-  expect(error).toBeInstanceOf(MailerError)
+  const error = mailerError(catchError(fn))
   expect(error).toMatchObject({ code: 'INVALID_CONFIG' })
-  return error as MailerError
+  return error
 }
 
 function fakeTransporter(sendMail: NodemailerTransporter['sendMail']) {
