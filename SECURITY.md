@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes go into the latest minor release. While the version is 0.x, that is the latest `0.y` line; upgrade to it to get the fix.
+Security fixes go into the latest minor release. Upgrade to it to get the fix.
 
 | Version      | Supported |
 | ------------ | --------- |
